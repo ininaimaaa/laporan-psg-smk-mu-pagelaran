@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Laporan Pendidikan Sistem Ganda - SMK Miftahul Ulum Pagelaran</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary-dark: #0b6a3c;
+      --primary: #1b8a52;
+      --primary-mid: #239b5d;
+      --primary-bright: #34be76;
+      --primary-soft: #a1debb;
+      --primary-tint: #c6ebd5;
+      --primary-bg: #f4fbf7;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .theme-btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+    .theme-btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .theme-btn-secondary {
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary-mid);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .theme-btn-secondary:hover {
+      background-color: var(--primary-bg);
+    }
+    .theme-btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .theme-badge {
+      background-color: var(--primary-tint);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-soft);
+    }
+
+    .theme-card {
+      background-color: #ffffff;
+      border: 1px solid var(--primary-tint);
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .theme-soft-panel {
+      background-color: var(--primary-bg);
+      border: 1px solid var(--primary-tint);
+    }
+
+    .theme-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-tint);
+    }
+
+    .pas-foto-cutout {
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.14));
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900">
+
+  <header id="topNav" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-100 hidden">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="goToPage(1)" class="flex items-center gap-2.5 text-left">
+        <span id="navLogoBadge" class="w-8 h-8 rounded-full overflow-hidden border border-slate-200 flex items-center justify-center bg-white">
+          <img id="navLogoImg" src="logo-sekolah.jpg" alt="Logo Sekolah" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('navLogoFallback').classList.remove('hidden');" />
+          <span id="navLogoFallback" class="hidden text-xs font-bold">MU</span>
+        </span>
+        <span class="text-xs sm:text-sm font-bold tracking-wide uppercase">SMK Miftahul Ulum Pagelaran</span>
+      </button>
+
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="goToPage(1)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">Beranda</button>
+        <button type="button" onclick="goToPage(2)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">Login / Daftar</button>
+        <button id="navBtnProfil" type="button" onclick="goToPage(3)" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 hover:bg-slate-50">Profil PSG</button>
+        <button id="navBtnAbsensi" type="button" onclick="goToPage(4)" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold theme-btn-primary">Absensi &amp; Laporan</button>
+        <button id="navBtnGuru" type="button" onclick="goToPage(5)" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold theme-btn-primary">Dashboard Guru</button>
+        <button id="navBtnLogout" type="button" onclick="logoutUser()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 border border-red-200 bg-red-50 hover:bg-red-100">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col justify-center max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- HALAMAN 1: WELCOME -->
+    <section id="page-1" class="w-full">
+      <div class="theme-card rounded-3xl p-6 sm:p-10 text-center">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 flex flex-col items-center justify-center text-center space-y-6">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-snug text-center">
+              SELAMAT DATANG<br />
+              DI PORTAL LAPORAN PENDIDIKAN SISTEM GANDA<br />
+              SMK MIFTAHUL ULUM PAGELARAN
+            </h1>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button type="button" onclick="openAuthPage('login')" class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full theme-btn-primary shadow-sm">
+                LOG IN
+              </button>
+              <button type="button" onclick="openAuthPage('signin')" class="px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full theme-btn-secondary shadow-sm">
+                SIGN IN
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center text-center space-y-3">
+            <div class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+              <img id="schoolLogoDisplay" src="logo-sekolah.jpg" alt="Logo SMK Miftahul Ulum Pagelaran" class="max-w-full max-h-full object-contain" onerror="handleLogoMissing()" />
+              <div id="schoolLogoPlaceholder" class="hidden w-full h-full rounded-2xl border-2 border-dashed border-slate-300 flex flex-col items-center justify-center p-3 text-center bg-slate-50">
+                <p class="text-xs font-bold text-slate-700">Logo Sekolah</p>
+                <p class="text-[11px] text-slate-500 mt-1">Letakkan file <span class="font-mono">logo-sekolah.jpg</span> di folder yang sama atau pasang dari perangkat.</p>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer text-slate-700">
+              <span>Pilih File Logo</span>
+              <input id="logoFileInput" type="file" accept="image/*" class="hidden" onchange="handleCustomLogoUpload(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: LOGIN / SIGN IN SISWA & GURU PEMBIMBING -->
+    <section id="page-2" class="hidden w-full max-w-xl mx-auto">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+        <div class="space-y-2 text-center">
+          <h2 id="authTitle" class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-center">LOG IN PORTAL PSG</h2>
+          <p class="text-xs sm:text-sm text-slate-600 text-center">Pilih peran serta kompetensi keahlian / jurusan</p>
+        </div>
+
+        <div class="flex items-center justify-center gap-2">
+          <button id="modeLoginBtn" type="button" onclick="setAuthMode('login')" class="px-4 py-1.5 rounded-xl text-xs font-bold uppercase theme-btn-primary">Log In</button>
+          <button id="modeSigninBtn" type="button" onclick="setAuthMode('signin')" class="px-4 py-1.5 rounded-xl text-xs font-bold uppercase theme-btn-secondary">Sign In</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100">
+          <button id="roleStudentBtn" type="button" onclick="setAuthRole('student')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-900 shadow-sm">
+            Login Siswa
+          </button>
+          <button id="roleTeacherBtn" type="button" onclick="setAuthRole('teacher')" class="py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+            Login Guru Pembimbing
+          </button>
+        </div>
+
+        <div class="space-y-2 text-center">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 text-center">Kompetensi Keahlian / Jurusan</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button id="jurusan-bisnis-digital" type="button" onclick="selectJurusan('bisnis-digital')" class="jurusan-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition text-center">
+              Bisnis Digital
+            </button>
+            <button id="jurusan-akuntansi-lembaga" type="button" onclick="selectJurusan('akuntansi-lembaga')" class="jurusan-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition text-center">
+              Akuntansi Lembaga
+            </button>
+            <button id="jurusan-tkr" type="button" onclick="selectJurusan('tkr')" class="jurusan-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition text-center">
+              TKR
+            </button>
+          </div>
+        </div>
+
+        <div id="studentFormBox" class="space-y-4 text-center" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitAuth(); }">
+          <div class="space-y-1 text-center">
+            <label for="studentNickname" class="block text-xs font-bold text-slate-700 text-center">Nama</label>
+            <input id="studentNickname" type="text" placeholder="Masukkan nama panggilan" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="studentFullName" class="block text-xs font-bold text-slate-700 text-center">Nama Lengkap Siswa</label>
+            <input id="studentFullName" type="text" placeholder="Masukkan nama lengkap siswa" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="studentPembimbing" class="block text-xs font-bold text-slate-700 text-center">Guru Pembimbing</label>
+            <input id="studentPembimbing" list="pembimbingList" type="text" placeholder="Ketik atau pilih nama guru pembimbing" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+            <datalist id="pembimbingList"></datalist>
+            <p class="text-[11px] text-slate-500 text-center">Laporan login, absensi, izin, dan kegiatan akan otomatis dikirim ke guru pembimbing ini saja.</p>
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="studentPlace" class="block text-xs font-bold text-slate-700 text-center">Nama Tempat PSG / Magang</label>
+            <input id="studentPlace" type="text" placeholder="Masukkan nama tempat PSG" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="studentPassword" class="block text-xs font-bold text-slate-700 text-center">Password</label>
+            <input id="studentPassword" type="password" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+        </div>
+
+        <div id="teacherFormBox" class="hidden space-y-4 text-center" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitAuth(); }">
+          <div class="space-y-1 text-center">
+            <label for="teacherName" class="block text-xs font-bold text-slate-700 text-center">Nama Guru Pembimbing</label>
+            <input id="teacherName" type="text" placeholder="Masukkan nama guru pembimbing" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="teacherDeptLabel" class="block text-xs font-bold text-slate-700 text-center">GURU PEMBIMBING JURUSAN</label>
+            <input id="teacherDeptLabel" type="text" readonly class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold text-center" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="teacherPassword" class="block text-xs font-bold text-slate-700 text-center">Password</label>
+            <input id="teacherPassword" type="password" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-center theme-input" />
+          </div>
+        </div>
+
+        <p id="authFeedback" class="text-xs font-semibold text-red-600 hidden text-center"></p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <button id="authSubmitBtn" type="button" onclick="submitAuth()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-sm font-bold theme-btn-primary">
+            Masuk
+          </button>
+          <button type="button" onclick="goToPage(1)" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold theme-btn-secondary">
+            Kembali
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: SAMBUTAN PESERTA PSG + PAS FOTO TANPA BACKGROUND -->
+    <section id="page-3" class="hidden w-full">
+      <div class="theme-card rounded-3xl p-6 sm:p-10 text-center">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 flex flex-col items-center justify-center text-center space-y-4">
+            <span id="welcomeJurusanBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider theme-badge">
+              KOMPETENSI KEAHLIAN
+            </span>
+
+            <h2 id="welcomeStudentHeading" class="text-2xl sm:text-3xl font-extrabold text-center">
+              Selamat Datang, Peserta
+            </h2>
+
+            <p class="text-sm sm:text-base font-bold uppercase tracking-wide text-slate-700 text-center">
+              Peserta Pendidikan Sistem Ganda
+            </p>
+
+            <p id="welcomeStudentMessage" class="text-sm sm:text-base leading-relaxed text-slate-700 text-center max-w-xl">
+              Selamat belajar, berkontribusi, dan menyerap pengalaman kerja di tempat PSG. Jaga etika, tetap semangat, dan pastikan selalu mengisi absensi harian setiap hari kerja.
+            </p>
+
+            <p class="text-xs text-slate-600 text-center">
+              Guru Pembimbing: <strong id="welcomePembimbingName">-</strong>
+            </p>
+
+            <div class="w-full max-w-md pt-2 space-y-1 text-center">
+              <label for="editPlaceInput" class="block text-xs font-bold text-slate-600 text-center">Ubah Nama Tempat PSG</label>
+              <input id="editPlaceInput" type="text" placeholder="Ketik nama tempat PSG..." oninput="updateTempatPsg(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-center theme-input" />
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button type="button" onclick="goToPage(4)" class="px-6 py-2.5 rounded-xl text-sm font-bold theme-btn-primary">
+                Lanjut ke Absensi Harian
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center justify-center text-center space-y-3">
+            <div class="w-44 h-56 sm:w-48 sm:h-60 flex items-center justify-center">
+              <img id="pasFotoImg" src="" alt="Pas Foto Siswa Tanpa Background" class="hidden w-full h-full object-contain pas-foto-cutout" />
+              <svg id="pasFotoSilhouette" viewBox="0 0 200 240" class="w-full h-full pas-foto-cutout" aria-label="Pas Foto Tanpa Background">
+                <circle cx="100" cy="68" r="34" fill="#cbd5e1" />
+                <path d="M36 218 C36 162, 66 132, 100 132 C134 132, 164 162, 164 218 Z" fill="#94a3b8" />
+              </svg>
+            </div>
+
+            <label class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-xl text-xs font-bold theme-btn-secondary cursor-pointer">
+              <span>Pas Foto Tanpa Background (PNG)</span>
+              <input id="pasFotoInput" type="file" accept="image/*" class="hidden" onchange="handlePasFotoUpload(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: ABSENSI HARIAN SISWA & DOKUMENTASI KEGIATAN HARIAN -->
+    <section id="page-4" class="hidden w-full space-y-6">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+        <div class="space-y-1 text-center">
+          <h2 class="text-xl sm:text-2xl font-extrabold uppercase text-center">Absensi Harian Siswa</h2>
+          <p id="attendanceStudentMeta" class="text-xs sm:text-sm text-slate-600 text-center">
+            Peserta PSG • Pembimbing: -
+          </p>
+        </div>
+
+        <div class="theme-soft-panel rounded-2xl p-4 sm:p-5 text-center space-y-1">
+          <p id="liveDateText" class="text-sm sm:text-base font-bold text-slate-800 text-center">-</p>
+          <p id="liveClockText" class="text-2xl sm:text-4xl font-extrabold tracking-wider text-center">00:00:00</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" onclick="recordAttendance('Masuk')" class="py-3 px-4 rounded-2xl text-sm font-bold theme-btn-primary text-center">
+            Absen Jam Masuk
+          </button>
+          <button type="button" onclick="recordAttendance('Pulang')" class="py-3 px-4 rounded-2xl text-sm font-bold theme-btn-secondary text-center">
+            Absen Jam Pulang
+          </button>
+          <button type="button" onclick="toggleIzinBox()" class="py-3 px-4 rounded-2xl text-sm font-bold border border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100 text-center">
+            Izin
+          </button>
+        </div>
+
+        <div id="izinBox" class="hidden theme-soft-panel rounded-2xl p-4 space-y-3 text-center">
+          <p class="text-xs sm:text-sm font-bold text-slate-800 text-center">Form Pengajuan Izin</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <select id="izinType" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-center theme-input">
+              <option value="Izin Keperluan">Izin Keperluan</option>
+              <option value="Sakit">Sakit</option>
+              <option value="Izin Sekolah / PSG">Izin Sekolah / PSG</option>
+            </select>
+            <input id="izinReason" type="text" placeholder="Keterangan izin..." class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-center theme-input" />
+            <button type="button" onclick="submitIzin()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold theme-btn-primary">
+              Kirim Izin
+            </button>
+          </div>
+        </div>
+
+        <p id="attendanceStatusMsg" class="text-xs sm:text-sm font-bold text-center hidden"></p>
+
+        <div class="space-y-2 text-center">
+          <h3 class="text-sm font-extrabold uppercase tracking-wide text-center">Riwayat Absensi &amp; Izin</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-center">
+              <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 font-bold text-center">Hari / Tanggal</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Jam</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Status</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="studentAttendanceTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="4" class="py-4 px-3 text-slate-400 text-center">Belum ada data absensi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-card rounded-3xl p-6 sm:p-8 text-center space-y-5">
+        <div class="space-y-1 text-center">
+          <h3 class="text-lg sm:text-xl font-extrabold uppercase text-center">Dokumentasi Kegiatan Harian</h3>
+          <p id="docAutoDateLabel" class="text-xs sm:text-sm font-semibold text-slate-600 text-center">Hari &amp; Tanggal: -</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto space-y-3 text-center">
+          <div class="space-y-1 text-center">
+            <label for="docDateInput" class="block text-xs font-bold text-slate-700 text-center">Hari dan Tanggal Kegiatan</label>
+            <input id="docDateInput" type="date" onchange="updateDocDateLabel()" class="w-full sm:w-auto px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-center theme-input" />
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="docActivityText" class="block text-xs font-bold text-slate-700 text-center">Uraian Kegiatan Harian</label>
+            <textarea id="docActivityText" rows="3" placeholder="Tuliskan kegiatan yang dikerjakan hari ini..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-center theme-input"></textarea>
+          </div>
+
+          <div class="space-y-1 text-center">
+            <label for="docPhotoInput" class="block text-xs font-bold text-slate-700 text-center">Foto Dokumentasi Kegiatan</label>
+            <input id="docPhotoInput" type="file" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-100 file:text-slate-800 hover:file:bg-slate-200" />
+          </div>
+
+          <button type="button" onclick="saveDailyDocumentation()" class="px-6 py-2.5 rounded-xl text-sm font-bold theme-btn-primary">
+            Simpan Dokumentasi Kegiatan
+          </button>
+        </div>
+
+        <div id="studentDocumentationList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-center">
+          <p class="col-span-full text-xs sm:text-sm text-slate-400 text-center">Belum ada dokumentasi kegiatan harian</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: DASHBOARD GURU PEMBIMBING (TERISOLASI PER PEMBIMBING) -->
+    <section id="page-5" class="hidden w-full space-y-6">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+        <div class="space-y-1 text-center">
+          <span id="teacherJurusanBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider theme-badge">
+            GURU PEMBIMBING JURUSAN
+          </span>
+          <h2 id="teacherDashboardHeading" class="text-xl sm:text-2xl font-extrabold text-center">
+            Dashboard Guru Pembimbing
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 text-center">
+            Menampilkan laporan khusus siswa yang Anda bimbing saja
+          </p>
+        </div>
+
+        <div class="space-y-2 text-center">
+          <h3 class="text-sm font-extrabold uppercase tracking-wide text-center">Daftar Siswa Bimbingan</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-center">
+              <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 font-bold text-center">Nama Lengkap Siswa</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Jurusan</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Tempat PSG</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Login Terakhir</th>
+                </tr>
+              </thead>
+              <tbody id="teacherStudentsTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="4" class="py-4 px-3 text-slate-400 text-center">Belum ada siswa bimbingan terdaftar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-center">
+          <h3 class="text-sm font-extrabold uppercase tracking-wide text-center">Rekap Absensi &amp; Izin Siswa Bimbingan</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-center">
+              <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="py-2.5 px-3 font-bold text-center">Siswa</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Hari / Tanggal</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Jam</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Status</th>
+                  <th class="py-2.5 px-3 font-bold text-center">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="teacherAttendanceTableBody" class="divide-y divide-slate-100">
+                <tr>
+                  <td colspan="5" class="py-4 px-3 text-slate-400 text-center">Belum ada data absensi atau izin</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-center">
+          <h3 class="text-sm font-extrabold uppercase tracking-wide text-center">Dokumentasi Kegiatan Harian Siswa Bimbingan</h3>
+          <div id="teacherDocumentationList" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-center">
+            <p class="col-span-full text-xs sm:text-sm text-slate-400 text-center">Belum ada dokumentasi kegiatan dari siswa bimbingan</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-100 bg-white py-4 px-4 text-center">
+    <p class="text-xs text-slate-500 text-center">
+      Portal Laporan Pendidikan Sistem Ganda • SMK Miftahul Ulum Pagelaran
+    </p>
+  </footer>
+
+  <script>
+    const PALETTES = {
+      "bisnis-digital": {
+        label: "Bisnis Digital",
+        primaryDark: "#0b6a3c",
+        primary: "#1b8a52",
+        primaryMid: "#239b5d",
+        primaryBright: "#34be76",
+        primarySoft: "#a1debb",
+        primaryTint: "#c6ebd5",
+        primaryBg: "#f2fbf5"
+      },
+      "akuntansi-lembaga": {
+        label: "Akuntansi Lembaga",
+        primaryDark: "#e47200",
+        primary: "#e69b00",
+        primaryMid: "#e6b400",
+        primaryBright: "#e6cc00",
+        primarySoft: "#ece75f",
+        primaryTint: "#f1ee8e",
+        primaryBg: "#fffdf0"
+      },
+      "tkr": {
+        label: "TKR",
+        primaryDark: "#0747a1",
+        primary: "#1065c0",
+        primaryMid: "#1477d2",
+        primaryBright: "#1a8ae5",
+        primarySoft: "#64b7f6",
+        primaryTint: "#bbdffb",
+        primaryBg: "#f2f8ff"
+      }
+    };
+
+    const STORAGE_KEYS = {
+      users: "psg_mu_users_v1",
+      session: "psg_mu_session_v1",
+      attendance: "psg_mu_attendance_v1",
+      documentation: "psg_mu_documentation_v1",
+      logoData: "psg_mu_logo_data_v1"
+    };
+
+    let state = {
+      authMode: "login",
+      authRole: "student",
+      jurusan: "bisnis-digital",
+      users: [],
+      session: null,
+      attendance: [],
+      documentation: []
+    };
+
+    function loadStorage() {
+      try {
+        state.users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users) || "[]");
+        state.session = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
+        state.attendance = JSON.parse(localStorage.getItem(STORAGE_KEYS.attendance) || "[]");
+        state.documentation = JSON.parse(localStorage.getItem(STORAGE_KEYS.documentation) || "[]");
+      } catch (e) {
+        state.users = [];
+        state.session = null;
+        state.attendance = [];
+        state.documentation = [];
+      }
+
+      const savedLogo = localStorage.getItem(STORAGE_KEYS.logoData);
+      if (savedLogo) {
+        applyLogoImage(savedLogo);
+      }
+    }
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(state.users));
+      localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(state.session));
+      localStorage.setItem(STORAGE_KEYS.attendance, JSON.stringify(state.attendance));
+      localStorage.setItem(STORAGE_KEYS.documentation, JSON.stringify(state.documentation));
+    }
+
+    function normalizeName(str) {
+      return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function selectJurusan(jurusanKey) {
+      if (!PALETTES[jurusanKey]) return;
+      state.jurusan = jurusanKey;
+      const p = PALETTES[jurusanKey];
+      const root = document.documentElement;
+      root.style.setProperty("--primary-dark", p.primaryDark);
+      root.style.setProperty("--primary", p.primary);
+      root.style.setProperty("--primary-mid", p.primaryMid);
+      root.style.setProperty("--primary-bright", p.primaryBright);
+      root.style.setProperty("--primary-soft", p.primarySoft);
+      root.style.setProperty("--primary-tint", p.primaryTint);
+      root.style.setProperty("--primary-bg", p.primaryBg);
+
+      document.querySelectorAll(".jurusan-btn").forEach((btn) => {
+        btn.style.backgroundColor = "#ffffff";
+        btn.style.color = "#334155";
+        btn.style.borderColor = "#cbd5e1";
+      });
+
+      const activeBtn = document.getElementById("jurusan-" + jurusanKey);
+      if (activeBtn) {
+        activeBtn.style.backgroundColor = p.primary;
+        activeBtn.style.color = "#ffffff";
+        activeBtn.style.borderColor = p.primaryDark;
+      }
+
+      const teacherDeptInput = document.getElementById("teacherDeptLabel");
+      if (teacherDeptInput) {
+        teacherDeptInput.value = p.label.toUpperCase();
+      }
+
+      refreshPembimbingDatalist();
+    }
+
+    function refreshPembimbingDatalist() {
+      const datalist = document.getElementById("pembimbingList");
+      if (!datalist) return;
+      const teachers = state.users.filter((u) => u.role === "teacher");
+      datalist.innerHTML = teachers
+        .map((t) => `<option value="${escapeHtml(t.name)}"></option>`)
+        .join("");
+    }
+
+    function handleLogoMissing() {
+      const img = document.getElementById("schoolLogoDisplay");
+      const ph = document.getElementById("schoolLogoPlaceholder");
+      if (!localStorage.getItem(STORAGE_KEYS.logoData)) {
+        if (img) img.classList.add("hidden");
+        if (ph) ph.classList.remove("hidden");
+      }
+    }
+
+    function applyLogoImage(dataUrl) {
+      const img = document.getElementById("schoolLogoDisplay");
+      const ph = document.getElementById("schoolLogoPlaceholder");
+      const navImg = document.getElementById("navLogoImg");
+      const navFb = document.getElementById("navLogoFallback");
+
+      if (img) {
+        img.src = dataUrl;
+        img.classList.remove("hidden");
+      }
+      if (ph) ph.classList.add("hidden");
+      if (navImg) {
+        navImg.src = dataUrl;
+        navImg.style.display = "block";
+      }
+      if (navFb) navFb.classList.add("hidden");
+    }
+
+    function handleCustomLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const result = e.target.result;
+        try {
+          localStorage.setItem(STORAGE_KEYS.logoData, result);
+        } catch (err) {}
+        applyLogoImage(result);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAuthPage(mode) {
+      setAuthMode(mode);
+      goToPage(2);
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode === "signin" ? "signin" : "login";
+      const isSignin = state.authMode === "signin";
+      document.getElementById("authTitle").textContent = isSignin ? "SIGN IN PORTAL PSG" : "LOG IN PORTAL PSG";
+      document.getElementById("authSubmitBtn").textContent = isSignin ? "Daftar & Masuk" : "Masuk";
+
+      const loginBtn = document.getElementById("modeLoginBtn");
+      const signinBtn = document.getElementById("modeSigninBtn");
+      loginBtn.className = "px-4 py-1.5 rounded-xl text-xs font-bold uppercase " + (!isSignin ? "theme-btn-primary" : "theme-btn-secondary");
+      signinBtn.className = "px-4 py-1.5 rounded-xl text-xs font-bold uppercase " + (isSignin ? "theme-btn-primary" : "theme-btn-secondary");
+      hideAuthFeedback();
+    }
+
+    function setAuthRole(role) {
+      state.authRole = role === "teacher" ? "teacher" : "student";
+      const isStudent = state.authRole === "student";
+      document.getElementById("studentFormBox").classList.toggle("hidden", !isStudent);
+      document.getElementById("teacherFormBox").classList.toggle("hidden", isStudent);
+
+      const sBtn = document.getElementById("roleStudentBtn");
+      const tBtn = document.getElementById("roleTeacherBtn");
+      if (isStudent) {
+        sBtn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-900 shadow-sm";
+        tBtn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+      } else {
+        tBtn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-white text-slate-900 shadow-sm";
+        sBtn.className = "py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900";
+      }
+      refreshPembimbingDatalist();
+      hideAuthFeedback();
+    }
+
+    function showAuthFeedback(msg) {
+      const el = document.getElementById("authFeedback");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function hideAuthFeedback() {
+      const el = document.getElementById("authFeedback");
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function submitAuth() {
+      hideAuthFeedback();
+      const jurusanLabel = PALETTES[state.jurusan].label;
+      const nowFormatted = formatNowDateTime();
+
+      if (state.authRole === "student") {
+        const nickname = document.getElementById("studentNickname").value.trim();
+        const fullName = document.getElementById("studentFullName").value.trim();
+        const pembimbing = document.getElementById("studentPembimbing").value.trim();
+        const place = document.getElementById("studentPlace").value.trim() || "Tempat PSG";
+        const password = document.getElementById("studentPassword").value;
+
+        const displayName = fullName || nickname;
+        if (!displayName) {
+          showAuthFeedback("Silakan isi Nama atau Nama Lengkap Siswa terlebih dahulu.");
+          return;
+        }
+
+        let existing = state.users.find(
+          (u) => u.role === "student" && normalizeName(u.fullName) === normalizeName(displayName)
+        );
+
+        if (state.authMode === "signin") {
+          const studentUser = {
+            id: existing ? existing.id : "stu_" + Date.now(),
+            role: "student",
+            nickname: nickname || displayName.split(" ")[0],
+            fullName: displayName,
+            jurusan: state.jurusan,
+            jurusanLabel: jurusanLabel,
+            pembimbing: pembimbing || (existing ? existing.pembimbing : ""),
+            place: place,
+            password: password,
+            pasFoto: existing ? existing.pasFoto : "",
+            lastLogin: nowFormatted
+          };
+          if (existing) {
+            state.users = state.users.map((u) => (u.id === existing.id ? studentUser : u));
+          } else {
+            state.users.push(studentUser);
+          }
+          state.session = { role: "student", userId: studentUser.id };
+        } else {
+          if (existing && existing.password && password && existing.password !== password) {
+            showAuthFeedback("Password tidak sesuai dengan akun yang terdaftar.");
+            return;
+          }
+          const updatedUser = {
+            id: existing ? existing.id : "stu_" + Date.now(),
+            role: "student",
+            nickname: nickname || (existing ? existing.nickname : displayName.split(" ")[0]),
+            fullName: displayName,
+            jurusan: state.jurusan,
+            jurusanLabel: jurusanLabel,
+            pembimbing: pembimbing || (existing ? existing.pembimbing : ""),
+            place: document.getElementById("studentPlace").value.trim() || (existing ? existing.place : "Tempat PSG"),
+            password: password || (existing ? existing.password : ""),
+            pasFoto: existing ? existing.pasFoto : "",
+            lastLogin: nowFormatted
+          };
+          if (existing) {
+            state.users = state.users.map((u) => (u.id === existing.id ? updatedUser : u));
+          } else {
+            state.users.push(updatedUser);
+          }
+          state.session = { role: "student", userId: updatedUser.id };
+        }
+
+        saveStorage();
+        renderStudentProfile();
+        renderStudentAttendance();
+        renderStudentDocumentation();
+        goToPage(3);
+      } else {
+        const teacherName = document.getElementById("teacherName").value.trim();
+        const password = document.getElementById("teacherPassword").value;
+
+        if (!teacherName) {
+          showAuthFeedback("Silakan isi Nama Guru Pembimbing terlebih dahulu.");
+          return;
+        }
+
+        let existingTeacher = state.users.find(
+          (u) => u.role === "teacher" && normalizeName(u.name) === normalizeName(teacherName)
+        );
+
+        if (state.authMode === "login" && existingTeacher && existingTeacher.password && password && existingTeacher.password !== password) {
+          showAuthFeedback("Password guru pembimbing tidak sesuai.");
+          return;
+        }
+
+        const teacherUser = {
+          id: existingTeacher ? existingTeacher.id : "tch_" + Date.now(),
+          role: "teacher",
+          name: teacherName,
+          jurusan: state.jurusan,
+          jurusanLabel: jurusanLabel,
+          password: password || (existingTeacher ? existingTeacher.password : ""),
+          lastLogin: nowFormatted
+        };
+
+        if (existingTeacher) {
+          state.users = state.users.map((u) => (u.id === existingTeacher.id ? teacherUser : u));
+        } else {
+          state.users.push(teacherUser);
+        }
+
+        state.session = { role: "teacher", userId: teacherUser.id };
+        saveStorage();
+        renderTeacherDashboard();
+        goToPage(5);
+      }
+    }
+
+    function getCurrentUser() {
+      if (!state.session) return null;
+      return state.users.find((u) => u.id === state.session.userId) || null;
+    }
+
+    function logoutUser() {
+      state.session = null;
+      saveStorage();
+      selectJurusan("bisnis-digital");
+      goToPage(1);
+    }
+
+    function goToPage(pageNumber) {
+      [1, 2, 3, 4, 5].forEach((n) => {
+        const sec = document.getElementById("page-" + n);
+        if (sec) sec.classList.toggle("hidden", n !== pageNumber);
+      });
+
+      const topNav = document.getElementById("topNav");
+      const user = getCurrentUser();
+      if (topNav) {
+        topNav.classList.toggle("hidden", pageNumber === 1 && !user);
+      }
+
+      const isStudent = user && user.role === "student";
+      const isTeacher = user && user.role === "teacher";
+
+      document.getElementById("navBtnProfil").classList.toggle("hidden", !isStudent);
+      document.getElementById("navBtnAbsensi").classList.toggle("hidden", !isStudent);
+      document.getElementById("navBtnGuru").classList.toggle("hidden", !isTeacher);
+      document.getElementById("navBtnLogout").classList.toggle("hidden", !user);
+
+      if (user && user.jurusan) {
+        selectJurusan(user.jurusan);
+      }
+
+      if (pageNumber === 3 && isStudent) {
+        renderStudentProfile();
+      } else if (pageNumber === 4 && isStudent) {
+        renderStudentAttendance();
+        renderStudentDocumentation();
+        setDefaultDocDateIfEmpty();
+      } else if (pageNumber === 5 && isTeacher) {
+        renderTeacherDashboard();
+      }
+    }
+
+    function renderStudentProfile() {
+      const user = getCurrentUser();
+      if (!user || user.role !== "student") return;
+
+      document.getElementById("welcomeJurusanBadge").textContent = user.jurusanLabel;
+      document.getElementById("welcomeStudentHeading").textContent = "Selamat Datang, " + user.fullName;
+      document.getElementById("welcomeStudentMessage").textContent =
+        `Selamat belajar, berkontribusi, dan menyerap pengalaman kerja di ${user.place}. Jaga etika, tetap semangat, dan pastikan selalu mengisi absensi harian setiap hari kerja.`;
+      document.getElementById("welcomePembimbingName").textContent = user.pembimbing || "Belum diisi";
+      document.getElementById("editPlaceInput").value = user.place === "Tempat PSG" ? "" : user.place;
+
+      const pasImg = document.getElementById("pasFotoImg");
+      const pasSil = document.getElementById("pasFotoSilhouette");
+      if (user.pasFoto) {
+        pasImg.src = user.pasFoto;
+        pasImg.classList.remove("hidden");
+        pasSil.classList.add("hidden");
+      } else {
+        pasImg.classList.add("hidden");
+        pasSil.classList.remove("hidden");
+      }
+
+      document.getElementById("attendanceStudentMeta").textContent =
+        `${user.fullName} • ${user.jurusanLabel} • ${user.place} • Pembimbing: ${user.pembimbing || "-"}`;
+    }
+
+    function updateTempatPsg(value) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "student") return;
+      user.place = value.trim() || "Tempat PSG";
+      state.users = state.users.map((u) => (u.id === user.id ? user : u));
+      saveStorage();
+      renderStudentProfile();
+    }
+
+    function handlePasFotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      const user = getCurrentUser();
+      if (!file || !user || user.role !== "student") return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        user.pasFoto = e.target.result;
+        state.users = state.users.map((u) => (u.id === user.id ? user : u));
+        saveStorage();
+        renderStudentProfile();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startClock() {
+      function tick() {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        const timeStr = now.toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        });
+
+        const dateEl = document.getElementById("liveDateText");
+        const clockEl = document.getElementById("liveClockText");
+        if (dateEl) dateEl.textContent = dateStr;
+        if (clockEl) clockEl.textContent = timeStr;
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function formatNowDateTime() {
+      const now = new Date();
+      return now.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) +
+        " " +
+        now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
+    }
+
+    function setAttendanceMsg(msg, isError) {
+      const el = document.getElementById("attendanceStatusMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "text-xs sm:text-sm font-bold text-center " + (isError ? "text-red-600" : "text-emerald-700");
+      el.classList.remove("hidden");
+    }
+
+    function recordAttendance(type) {
+      const user = getCurrentUser();
+      if (!user || user.role !== "student") return;
+
+      const now = new Date();
+      const hariTanggal = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      const jam = now.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+
+      const entry = {
+        id: "att_" + Date.now(),
+        studentId: user.id,
+        studentName: user.fullName,
+        jurusanLabel: user.jurusanLabel,
+        place: user.place,
+        pembimbing: user.pembimbing || "",
+        pembimbingKey: normalizeName(user.pembimbing),
+        dateLabel: hariTanggal,
+        timeLabel: jam,
+        status: type === "Masuk" ? "Jam Masuk" : "Jam Pulang",
+        note: type === "Masuk" ? "Tercatat otomatis jam masuk" : "Tercatat otomatis jam pulang"
+      };
+
+      state.attendance.unshift(entry);
+      saveStorage();
+      renderStudentAttendance();
+      setAttendanceMsg(
+        `${entry.status} tercatat pada ${jam} (${hariTanggal})${user.pembimbing ? " dan terkirim ke " + user.pembimbing : ""}.`,
+        false
+      );
+    }
+
+    function toggleIzinBox() {
+      const box = document.getElementById("izinBox");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function submitIzin() {
+      const user = getCurrentUser();
+      if (!user || user.role !== "student") return;
+
+      const izinType = document.getElementById("izinType").value;
+      const reason = document.getElementById("izinReason").value.trim();
+
+      if (!reason) {
+        setAttendanceMsg("Silakan isi keterangan izin terlebih dahulu.", true);
+        return;
+      }
+
+      const now = new Date();
+      const hariTanggal = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      const jam = now.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+
+      const entry = {
+        id: "att_" + Date.now(),
+        studentId: user.id,
+        studentName: user.fullName,
+        jurusanLabel: user.jurusanLabel,
+        place: user.place,
+        pembimbing: user.pembimbing || "",
+        pembimbingKey: normalizeName(user.pembimbing),
+        dateLabel: hariTanggal,
+        timeLabel: jam,
+        status: izinType,
+        note: reason
+      };
+
+      state.attendance.unshift(entry);
+      saveStorage();
+      document.getElementById("izinReason").value = "";
+      document.getElementById("izinBox").classList.add("hidden");
+      renderStudentAttendance();
+      setAttendanceMsg(
+        `Pengajuan ${izinType} tercatat${user.pembimbing ? " dan terkirim ke " + user.pembimbing : ""}.`,
+        false
+      );
+    }
+
+    function renderStudentAttendance() {
+      const user = getCurrentUser();
+      const tbody = document.getElementById("studentAttendanceTableBody");
+      if (!user || !tbody) return;
+
+      const mine = state.attendance.filter((a) => a.studentId === user.id);
+      if (mine.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-4 px-3 text-slate-400 text-center">Belum ada data absensi</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = mine
+        .map(
+          (row) => `
+          <tr>
+            <td class="py-2.5 px-3 text-center">${escapeHtml(row.dateLabel)}</td>
+            <td class="py-2.5 px-3 font-mono text-center">${escapeHtml(row.timeLabel)}</td>
+            <td class="py-2.5 px-3 font-bold text-center">${escapeHtml(row.status)}</td>
+            <td class="py-2.5 px-3 text-center">${escapeHtml(row.note)}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function setDefaultDocDateIfEmpty() {
+      const input = document.getElementById("docDateInput");
+      if (input && !input.value) {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        input.value = `${yyyy}-${mm}-${dd}`;
+      }
+      updateDocDateLabel();
+    }
+
+    function formatDateInputToIndonesian(dateStr) {
+      if (!dateStr) {
+        return new Date().toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+      const parts = dateStr.split("-");
+      if (parts.length === 3) {
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      }
+      return dateStr;
+    }
+
+    function updateDocDateLabel() {
+      const input = document.getElementById("docDateInput");
+      const label = document.getElementById("docAutoDateLabel");
+      if (label) {
+        label.textContent = "Hari & Tanggal: " + formatDateInputToIndonesian(input ? input.value : "");
+      }
+    }
+
+    function saveDailyDocumentation() {
+      const user = getCurrentUser();
+      if (!user || user.role !== "student") return;
+
+      const dateVal = document.getElementById("docDateInput").value;
+      const activityText = document.getElementById("docActivityText").value.trim();
+      const photoInput = document.getElementById("docPhotoInput");
+      const file = photoInput.files && photoInput.files[0];
+
+      if (!activityText && !file) {
+        setAttendanceMsg("Silakan isi uraian kegiatan atau pilih foto dokumentasi.", true);
+        return;
+      }
+
+      const dateLabel = formatDateInputToIndonesian(dateVal);
+
+      function commitDoc(photoDataUrl) {
+        const docItem = {
+          id: "doc_" + Date.now(),
+          studentId: user.id,
+          studentName: user.fullName,
+          jurusanLabel: user.jurusanLabel,
+          place: user.place,
+          pembimbing: user.pembimbing || "",
+          pembimbingKey: normalizeName(user.pembimbing),
+          dateLabel: dateLabel,
+          activity: activityText || "Dokumentasi kegiatan harian",
+          photo: photoDataUrl || ""
+        };
+        state.documentation.unshift(docItem);
+        saveStorage();
+        document.getElementById("docActivityText").value = "";
+        photoInput.value = "";
+        renderStudentDocumentation();
+        setAttendanceMsg(
+          `Dokumentasi kegiatan (${dateLabel}) tersimpan${user.pembimbing ? " dan terkirim ke " + user.pembimbing : ""}.`,
+          false
+        );
+      }
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          commitDoc(e.target.result);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        commitDoc("");
+      }
+    }
+
+    function renderStudentDocumentation() {
+      const user = getCurrentUser();
+      const container = document.getElementById("studentDocumentationList");
+      if (!user || !container) return;
+
+      const mine = state.documentation.filter((d) => d.studentId === user.id);
+      if (mine.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-xs sm:text-sm text-slate-400 text-center">Belum ada dokumentasi kegiatan harian</p>`;
+        return;
+      }
+
+      container.innerHTML = mine
+        .map(
+          (item) => `
+          <div class="rounded-2xl border border-slate-200 p-4 bg-white text-center space-y-2">
+            <p class="text-xs font-extrabold text-slate-800 text-center">${escapeHtml(item.dateLabel)}</p>
+            <p class="text-xs sm:text-sm text-slate-700 text-center">${escapeHtml(item.activity)}</p>
+            ${
+              item.photo
+                ? `<img src="${item.photo}" alt="Dokumentasi Kegiatan" class="w-full h-44 object-cover rounded-xl mx-auto mt-2" />`
+                : ""
+            }
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderTeacherDashboard() {
+      const teacher = getCurrentUser();
+      if (!teacher || teacher.role !== "teacher") return;
+
+      const teacherKey = normalizeName(teacher.name);
+      document.getElementById("teacherJurusanBadge").textContent = "GURU PEMBIMBING • " + teacher.jurusanLabel.toUpperCase();
+      document.getElementById("teacherDashboardHeading").textContent = "Dashboard " + teacher.name;
+
+      const guidedStudents = state.users.filter(
+        (u) => u.role === "student" && normalizeName(u.pembimbing) === teacherKey
+      );
+
+      const studentsTbody = document.getElementById("teacherStudentsTableBody");
+      if (guidedStudents.length === 0) {
+        studentsTbody.innerHTML = `<tr><td colspan="4" class="py-4 px-3 text-slate-400 text-center">Belum ada siswa bimbingan yang terdaftar untuk ${escapeHtml(teacher.name)}</td></tr>`;
+      } else {
+        studentsTbody.innerHTML = guidedStudents
+          .map(
+            (s) => `
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-center">${escapeHtml(s.fullName)}</td>
+              <td class="py-2.5 px-3 text-center">${escapeHtml(s.jurusanLabel)}</td>
+              <td class="py-2.5 px-3 text-center">${escapeHtml(s.place)}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-600 text-center">${escapeHtml(s.lastLogin || "-")}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      const guidedStudentIds = new Set(guidedStudents.map((s) => s.id));
+      const guidedAttendance = state.attendance.filter(
+        (a) => a.pembimbingKey === teacherKey || guidedStudentIds.has(a.studentId)
+      );
+
+      const attTbody = document.getElementById("teacherAttendanceTableBody");
+      if (guidedAttendance.length === 0) {
+        attTbody.innerHTML = `<tr><td colspan="5" class="py-4 px-3 text-slate-400 text-center">Belum ada absensi atau izin dari siswa bimbingan</td></tr>`;
+      } else {
+        attTbody.innerHTML = guidedAttendance
+          .map(
+            (row) => `
+            <tr>
+              <td class="py-2.5 px-3 font-bold text-center">${escapeHtml(row.studentName)}</td>
+              <td class="py-2.5 px-3 text-center">${escapeHtml(row.dateLabel)}</td>
+              <td class="py-2.5 px-3 font-mono text-center">${escapeHtml(row.timeLabel)}</td>
+              <td class="py-2.5 px-3 font-bold text-center">${escapeHtml(row.status)}</td>
+              <td class="py-2.5 px-3 text-center">${escapeHtml(row.note)}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      const guidedDocs = state.documentation.filter(
+        (d) => d.pembimbingKey === teacherKey || guidedStudentIds.has(d.studentId)
+      );
+
+      const docContainer = document.getElementById("teacherDocumentationList");
+      if (guidedDocs.length === 0) {
+        docContainer.innerHTML = `<p class="col-span-full text-xs sm:text-sm text-slate-400 text-center">Belum ada dokumentasi kegiatan dari siswa bimbingan</p>`;
+      } else {
+        docContainer.innerHTML = guidedDocs
+          .map(
+            (item) => `
+            <div class="rounded-2xl border border-slate-200 p-4 bg-white text-center space-y-2">
+              <p class="text-xs font-extrabold text-slate-900 text-center">${escapeHtml(item.studentName)} • ${escapeHtml(item.dateLabel)}</p>
+              <p class="text-xs text-slate-500 text-center">${escapeHtml(item.jurusanLabel)} — ${escapeHtml(item.place)}</p>
+              <p class="text-xs sm:text-sm text-slate-700 text-center">${escapeHtml(item.activity)}</p>
+              ${
+                item.photo
+                  ? `<img src="${item.photo}" alt="Dokumentasi Kegiatan" class="w-full h-44 object-cover rounded-xl mx-auto mt-2" />`
+                  : ""
+              }
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    loadStorage();
+    startClock();
+    selectJurusan(state.jurusan || "bisnis-digital");
+    setAuthMode("login");
+    setAuthRole("student");
+    setDefaultDocDateIfEmpty();
+
+    const activeUser = getCurrentUser();
+    if (activeUser && activeUser.role === "student") {
+      goToPage(3);
+    } else if (activeUser && activeUser.role === "teacher") {
+      goToPage(5);
+    } else {
+      goToPage(1);
+    }
+  </script>
+</body>
+</html>
